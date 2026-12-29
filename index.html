@@ -63,7 +63,7 @@ nav div{display:flex;gap:clamp(16px,3vw,32px)}
     <div class="intro"><div>
     <h1>Hi, I'm Samantha.<br>I build web apps, and I run my own businesses.</h1>
     <p>I study Informatics at Indiana University, specializing in Security, with a minor in Business. Everything here is live, so you can click into it. I'm looking for a Summer 2027 internship.</p>
-    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn line" href="Samantha_Kossouoh_CV.pdf">View my CV</a></div>
+    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn line" href="cv/">Open my CV</a></div>
     </div><img class="me" src="img/samantha.jpg" width="580" height="725" alt="Samantha in a cream top, sitting against a limestone wall"></div>
     <div class="fan" aria-label="Jump to a project">
       <a href="#eharia" style="--y:44px"><img src="img/eharia.jpg" width="1264" height="838" alt="Eharia"></a>
@@ -205,6 +205,29 @@ dd{margin:2px 0 0}
 </div></section>
 
 <style>
+@font-face{font-family:Bodoni;src:url(cv/fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+#cv{background:var(--white);padding-block:clamp(56px,8vw,104px)}
+#cv .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,8vw,120px);align-items:center}
+#cv p{max-width:44ch;margin:18px 0 28px;font-size:clamp(17px,1.6vw,20px)}
+#cv .more{display:inline-block;margin-left:18px;padding-block:12px}
+.volume{position:relative;display:block;width:clamp(210px,24vw,300px);aspect-ratio:.79;margin-right:44px;background:#5a1122;color:#f6cfcc;border-radius:3px 5px 5px 3px;text-decoration:none;font:500 clamp(29px,3.4vw,42px)/.95 Bodoni,serif;letter-spacing:-.02em;box-shadow:inset 9px 0 8px -6px #0006,0 24px 44px -12px #3f0b1870;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.volume::before{content:"";position:absolute;z-index:-1;inset:5px -14px 5px 50%;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#fff8f6 0 1.5px,#e2c6c1 1.5px 3px)}
+.volume span{position:absolute;inset:14px 14px 14px 20px;padding:28px 0 0 18px;border:1.5px solid #f1c6c499;outline:1px solid #f1c6c455;outline-offset:-7px}
+.volume i{position:absolute;z-index:-1;left:100%;width:38px;height:13%;border-radius:0 6px 6px 0}
+.volume:hover{transform:translateY(-6px) rotate(-1.2deg)}
+#cv .in{isolation:isolate}
+@media(max-width:720px){#cv .in{grid-template-columns:minmax(0,1fr)}#cv .volume{order:-1}#cv .more{margin-left:0;display:block}}
+</style>
+<section id="cv"><div class="in">
+  <div>
+    <h2>My CV is a whole book.</h2>
+    <p>Twenty pages of projects, jobs and leadership, with pictures and an index at the back. Flip through it, or take the two-page PDF.</p>
+    <a class="btn" href="cv/">Open the book</a><a class="more" href="Samantha_Kossouoh_CV.pdf">Get the PDF</a>
+  </div>
+  <a class="volume" href="cv/" aria-label="Open my CV"><span>Samantha<br>Kossouoh</span><i style="top:8%;background:#20493d"></i><i style="top:23%;background:#e68fb0"></i><i style="top:38%;background:#201c17"></i><i style="top:53%;background:#b3273f"></i></a>
+</div></section>
+
+<style>
 #contact{background:var(--wine);color:var(--pink);padding-block:clamp(56px,8vw,104px)}
 #contact .big{display:inline-block;margin-top:20px;font-size:clamp(24px,4.6vw,52px);font-weight:500;letter-spacing:-.03em;overflow-wrap:anywhere}
 #contact p{margin-top:28px}
@@ -213,7 +236,7 @@ dd{margin:2px 0 0}
 <footer id="contact"><div class="in">
   <h2>Let's talk</h2>
   <a class="big" href="mailto:samanthakossouoh@proton.me">samanthakossouoh@proton.me</a>
-  <p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a><a href="Samantha_Kossouoh_CV.pdf">CV (PDF)</a><a href="#top">Back to top</a></p>
+  <p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a><a href="cv/">CV</a><a href="Samantha_Kossouoh_CV.pdf">CV as a PDF</a><a href="#top">Back to top</a></p>
 </div></footer>
 </body>
 </html>
