@@ -63,7 +63,7 @@ nav div{display:flex;gap:clamp(16px,3vw,32px)}
     <div class="intro"><div>
     <h1>Hi, I'm Samantha.<br>I build web apps, and I run my own businesses.</h1>
     <p>I study Informatics at Indiana University, specializing in Security, with a minor in Business. Everything here is live, so you can click into it. I'm looking for a Summer 2027 internship.</p>
-    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn line" href="cv/">Open my CV</a></div>
+    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn line" href="#actual-cv">My CV</a></div>
     </div><img class="me" src="img/samantha.jpg" width="580" height="725" alt="Samantha in a cream top, sitting against a limestone wall"></div>
     <div class="fan" aria-label="Jump to a project">
       <a href="#eharia" style="--y:44px"><img src="img/eharia.jpg" width="1264" height="838" alt="Eharia"></a>
@@ -221,11 +221,32 @@ dd{margin:2px 0 0}
 </style>
 <section id="cv"><div class="in">
   <div>
-    <h2>My CV is a whole book.</h2>
-    <p>Turn the pages and play with it: try each project, open the gift box, and tap a skill to see where I used it. Or just take the two-page PDF.</p>
-    <a class="btn" href="cv/">Open the book</a><a class="more" href="Samantha_Kossouoh_CV.pdf">Get the PDF</a>
+    <h2>I turned my CV into a book.</h2>
+    <p>Turn the pages and play with it: try each project, open the gift box, and tap a skill to see where I used it.</p>
+    <a class="btn" href="cv/">Open the book</a><a class="more" href="#actual-cv">See the actual CV</a>
   </div>
   <a class="volume" href="cv/" aria-label="Open my CV"><u></u><span>Samantha<br>Kossouoh</span><i style="top:8%;background:#20493d"></i><i style="top:23%;background:#e68fb0"></i><i style="top:38%;background:#201c17"></i><i style="top:53%;background:#b3273f"></i></a>
+</div></section>
+
+<style>
+#actual-cv{padding-block:clamp(56px,8vw,104px)}
+#actual-cv .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
+#actual-cv .top p{max-width:46ch;margin-top:16px;font-size:clamp(17px,1.6vw,20px)}
+#actual-cv .do{display:flex;flex-wrap:wrap;gap:12px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);margin-top:clamp(32px,4vw,52px)}
+.sheets a{display:block;background:#fff;box-shadow:0 0 0 1px #3f0b181a,0 18px 40px -14px #3f0b1859;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sheets a:hover{transform:translateY(-6px)}
+@media(max-width:720px){.sheets{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="actual-cv"><div class="in">
+  <div class="top">
+    <div><h2>Here's my actual CV.</h2><p>Same facts as the book, on two plain pages you can print, save or send around.</p></div>
+    <div class="do"><a class="btn" href="Samantha_Kossouoh_CV.pdf" download>Download the PDF</a><a class="btn line" href="Samantha_Kossouoh_CV.pdf">Open it</a></div>
+  </div>
+  <div class="sheets">
+    <a href="Samantha_Kossouoh_CV.pdf"><img loading="lazy" src="img/cv-page-1.jpg" width="935" height="1210" alt="Page 1 of my CV: education, projects and experience"></a>
+    <a href="Samantha_Kossouoh_CV.pdf#page=2"><img loading="lazy" src="img/cv-page-2.jpg" width="935" height="1210" alt="Page 2 of my CV: experience, leadership, certifications and skills"></a>
+  </div>
 </div></section>
 
 <style>
@@ -237,7 +258,7 @@ dd{margin:2px 0 0}
 <footer id="contact"><div class="in">
   <h2>Let's talk</h2>
   <a class="big" href="mailto:samanthakossouoh@proton.me">samanthakossouoh@proton.me</a>
-  <p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a><a href="cv/">CV</a><a href="Samantha_Kossouoh_CV.pdf">CV as a PDF</a><a href="#top">Back to top</a></p>
+  <p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a><a href="cv/">The book</a><a href="Samantha_Kossouoh_CV.pdf">My CV (PDF)</a><a href="#top">Back to top</a></p>
 </div></footer>
 </body>
 </html>
