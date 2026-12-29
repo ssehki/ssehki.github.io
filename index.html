@@ -212,7 +212,8 @@ dd{margin:2px 0 0}
 #cv .more{display:inline-block;margin-left:18px;padding-block:12px}
 .volume{position:relative;display:block;width:clamp(210px,24vw,300px);aspect-ratio:.79;margin-right:44px;background:#5a1122;color:#f6cfcc;border-radius:3px 5px 5px 3px;text-decoration:none;font:500 clamp(29px,3.4vw,42px)/.95 Bodoni,serif;letter-spacing:-.02em;box-shadow:inset 9px 0 8px -6px #0006,0 24px 44px -12px #3f0b1870;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .volume::before{content:"";position:absolute;z-index:-1;inset:5px -14px 5px 50%;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#fff8f6 0 1.5px,#e2c6c1 1.5px 3px)}
-.volume span{position:absolute;inset:14px 14px 14px 20px;padding:28px 0 0 18px;border:1.5px solid #f1c6c499;outline:1px solid #f1c6c455;outline-offset:-7px}
+.volume u{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(200deg,#ffe3dc,#cf858b 55%,#8c3a49);-webkit-mask:url(cv/foil.svg) 50%/33.34%;mask:url(cv/foil.svg) 50%/33.34%}
+.volume span{position:absolute;left:13%;right:11%;top:17%;padding:1em .2em;background:#fff8f6;color:var(--wine);text-align:center;font-size:.8em;box-shadow:0 0 0 5px #5a1122,0 0 0 6.5px #eeb3ae,inset 0 0 0 5px #fff8f6,inset 0 0 0 6px #b3273f88}
 .volume i{position:absolute;z-index:-1;left:100%;width:38px;height:13%;border-radius:0 6px 6px 0}
 .volume:hover{transform:translateY(-6px) rotate(-1.2deg)}
 #cv .in{isolation:isolate}
@@ -221,10 +222,10 @@ dd{margin:2px 0 0}
 <section id="cv"><div class="in">
   <div>
     <h2>My CV is a whole book.</h2>
-    <p>Twenty pages of projects, jobs and leadership, with pictures and an index at the back. Flip through it, or take the two-page PDF.</p>
+    <p>Turn the pages and play with it: try each project, open the gift box, and tap a skill to see where I used it. Or just take the two-page PDF.</p>
     <a class="btn" href="cv/">Open the book</a><a class="more" href="Samantha_Kossouoh_CV.pdf">Get the PDF</a>
   </div>
-  <a class="volume" href="cv/" aria-label="Open my CV"><span>Samantha<br>Kossouoh</span><i style="top:8%;background:#20493d"></i><i style="top:23%;background:#e68fb0"></i><i style="top:38%;background:#201c17"></i><i style="top:53%;background:#b3273f"></i></a>
+  <a class="volume" href="cv/" aria-label="Open my CV"><u></u><span>Samantha<br>Kossouoh</span><i style="top:8%;background:#20493d"></i><i style="top:23%;background:#e68fb0"></i><i style="top:38%;background:#201c17"></i><i style="top:53%;background:#b3273f"></i></a>
 </div></section>
 
 <style>

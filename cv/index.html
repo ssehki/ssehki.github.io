@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Samantha Kossouoh, the book</title>
-<meta name="description" content="Samantha Kossouoh's CV as a book you can flip through: projects, a business, work, leadership and an index at the back.">
+<meta name="description" content="Samantha Kossouoh's CV as a book you can play with: try each project, open the gift box, and see the proof behind every skill.">
 <link rel="canonical" href="https://ssehki.github.io/cv/">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f1c6c4">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ssehki.github.io/cv/">
 <meta property="og:title" content="Samantha Kossouoh, the book">
-<meta property="og:description" content="My CV as a book you can flip through.">
+<meta property="og:description" content="My CV as a book you can play with.">
 <meta property="og:image" content="https://ssehki.github.io/img/share-cv.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,8 @@ body{margin:0;background:var(--pink);color:var(--wine);color-scheme:light;font:1
 .bar a:hover{text-decoration:underline}
 
 /* A page. Everything inside is sized from the page, so the book scales as one object. */
-.page{position:relative;background:var(--paper);color:var(--wine);font-size:var(--fs,16px)}
+.page{--z:1;position:relative;background:var(--paper);color:var(--wine);font-size:var(--fs,16px)}
+.page .in{font-size:calc(1em*var(--z))}
 .page .in{padding:2.7em 2.8em 3.2em}
 h1,h2,.ct,.figs b,.mail{font-family:Bodoni,serif;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:2.8em;line-height:1;margin-bottom:.38em}
@@ -63,15 +64,6 @@ dd{line-height:1.4}
 .ink li::before,.wine li::before,.green li::before{background:currentColor!important}
 .photo .in{padding:0;height:100%}
 .photo img{width:100%;height:100%;object-fit:cover}
-.pic .in{display:grid;place-content:center;height:100%}
-.plate img{width:100%;height:auto;border-radius:3px;box-shadow:0 .7em 1.8em #0005}
-.plate figcaption{margin-top:.9em;font-family:Bodoni,serif;font-style:italic;font-size:1.12em}
-.split .plate{margin-bottom:1em}
-.split .plate img{aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
-.split .go{margin-top:.7em}
-.split .when{margin-top:-.3em}
-.split .plate img{box-shadow:0 0 0 1px #0002,0 .4em 1.1em #0003}
-.split h2{font-size:2.5em}
 .title .in{display:flex;flex-direction:column;height:100%;padding-top:5em}
 .title h1{font-size:4.5em;line-height:.93;margin-bottom:.42em}
 .title .lead{font-size:1.22em;line-height:1.42;margin-bottom:1em}
@@ -80,24 +72,118 @@ dd{line-height:1.4}
 .toc a{display:flex;justify-content:space-between;gap:1em;padding:.24em 0;border-top:1px solid #3f0b1826;text-decoration:none;font-size:1.06em}
 .toc a:hover span:first-child{text-decoration:underline;text-underline-offset:.2em}
 .toc .n{font-family:Bodoni,serif}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:1.1em 0 .5em}
-.figs span{display:block;line-height:1.35}
-.figs b{display:block;font-size:3.5em;line-height:1.05;color:var(--rose)}
-.terms{columns:2;column-gap:1.6em}
-.page.ix .in>.terms>li{padding:.06em 0;margin:0;break-inside:avoid}
-.page.ix .in>.terms>li::before{content:none}
-.terms span{font-weight:550}
-.ix .terms a{display:inline-block;padding:.12em .14em;text-decoration:none;color:var(--rose)}
-.ix .terms a:hover{text-decoration:underline}
 .end .in{display:flex;flex-direction:column;justify-content:center;height:100%;gap:.9em}
 .end h2{font-size:3.7em}
 .mail{font-size:1.72em;letter-spacing:0;margin-top:.5em}
-.cover{background:var(--cloth);color:#f6cfcc}
-.cover .in{height:100%;padding:1.5em}
-.board{display:flex;flex-direction:column;height:100%;padding:3em 1.6em 1.8em;border:1.5px solid #f1c6c499;outline:1px solid #f1c6c455;outline-offset:-7px}
-.ct{font-size:4.5em;line-height:.95}
-.cs{margin-top:1em;font-family:Bodoni,serif;font-style:italic;font-size:1.65em}
-.cv{margin-top:auto}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:1.1em 0 .5em}
+.figs span{display:block;line-height:1.35}
+.figs b{display:block;font-size:3.5em;line-height:1.05;color:var(--rose)}
+
+/* Cloth cover: a foil pattern of her five projects, with a paper label. The foil catches the light as you move. */
+.cover{background:var(--cloth) radial-gradient(120% 90% at 20% 10%,#7a1c30,#0000 60%)}
+.cover .in{height:100%;padding:0!important}
+.foil{position:absolute;inset:0;background:radial-gradient(38em 26em at var(--mx,70%) var(--my,20%),#ffe9e2,#eeb3ae 30%,#bd6a72 62%,#8c3a49);-webkit-mask:url(foil.svg) 50% 50%/33.34% auto;mask:url(foil.svg) 50% 50%/33.34% auto}
+.label{position:absolute;left:14%;right:14%;top:17%;padding:2.4em 1.6em 2.2em;background:var(--paper);color:var(--wine);text-align:center;box-shadow:0 0 0 .32em var(--cloth),0 0 0 .42em #eeb3ae,0 .6em 1.6em #0006}
+.label::before{content:"";position:absolute;inset:.55em;border:1px solid #b3273f88;pointer-events:none}
+.ct{font-size:3.5em;line-height:.98}
+.cs{margin-top:.8em;font-family:Bodoni,serif;font-style:italic;font-size:1.45em}
+
+/* Pages you can use. */
+.play{font-size:1em}
+.play h2{font-size:2.45em}
+.play h3{margin-bottom:.35em}
+.play button,.play textarea{font:inherit;color:inherit}
+.play button{cursor:pointer}
+.note{margin-top:1em;font-family:Bodoni,serif;font-style:italic;font-size:1.1em;line-height:1.35}
+.ex .in{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:.8em;width:100%;min-height:2.75em;padding:.3em 0;border:0;border-top:1px solid #ffffff2e;background:none;text-align:left;line-height:1.25}
+.sw i{flex:none;position:relative;width:2.5em;height:1.4em;border-radius:1em;background:#ffffff2b;box-shadow:inset 0 0 0 1px #ffffff40;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:.2em;top:.2em;width:1em;height:1em;border-radius:50%;background:#fff;opacity:.75;transition:translate .25s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.sw[aria-pressed=true] i{background:#8fd0b3}.sw[aria-pressed=true] i::after{translate:1.1em 0;opacity:1}
+.dial{position:relative;width:15.5em;margin:.7em auto -.4em}
+.dial svg{display:block;width:100%}
+.dial line{stroke:#ffffff38;stroke-width:3;stroke-linecap:round;transition:stroke .3s}
+.dial line.on{stroke:#a9e2c8}
+.dial p{position:absolute;inset:36% 0 auto;text-align:center}
+.dial b{display:block;font:500 4.3em/1 Bodoni,serif;font-variant-numeric:lining-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 2em}
+.blush{background:#f8d5df;color:#4a0c1d}
+.seg{display:inline-flex;align-self:flex-start;padding:.25em;border-radius:3em;background:#4a0c1d17;margin-bottom:1em}
+.seg button{padding:.55em 1.1em;border:0;border-radius:3em;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:#4a0c1d;color:#fff}
+.page .gf li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9em;margin:.55em 0 0;padding:.75em .9em;border-radius:1em;background:#fffafb;transition:background .3s}
+.page .gf li::before{content:none}
+.gf .em{font-size:1.9em;line-height:1}
+.gf b{display:block;font-weight:650}.gf small{font-size:.95em;opacity:.8}
+.gf li button{min-width:7.2em;min-height:2.7em;padding:0 .9em;border:1.5px solid #4a0c1d;border-radius:3em;background:none;font-weight:600}
+.gf li button[aria-pressed=true]{background:#b3275f;border-color:#b3275f;color:#fff}
+.gf .ava li button{visibility:hidden}
+.grade{display:flex;align-items:center;gap:1em;margin:.5em 0 .7em}
+.grade b{min-width:.8em;font:500 6.2em/.9 Bodoni,serif;color:var(--g,#e4bd62);transition:color .3s}
+.grade.pop b{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.14)}}
+.tl .sw{display:grid;grid-template-columns:1fr auto;min-height:2.5em}
+.tl .sw[aria-pressed=true] i{background:#c79a45}
+.tl .sw[aria-pressed=false] span{opacity:.6;text-decoration:line-through}
+.tl .note{min-height:2.7em}
+.paperpink{background:#ecd9d2}
+.ba{position:relative;height:27em;margin-top:.3em;border-radius:.6em;overflow:hidden;box-shadow:0 .8em 2em #3f0b1840;--x:52%}
+.ba>div{position:absolute;inset:0}
+.ba .bar{padding:.55em 1em;font-size:.88em;opacity:.8;border-bottom:1px solid #0002}
+.old{background:#e9e9e4;color:#333;font-family:"Times New Roman",serif;line-height:1.35}
+.old .ttl{padding:.45em .3em .3em;font-size:1.75em;line-height:1.1;text-align:center;text-decoration:underline;color:#1a3fa8}
+.old .mq{margin:0 .8em;padding:.35em;background:#ff6;border:1px dashed #999;text-align:center}
+.old .g{display:grid;grid-template-columns:7em 1fr;gap:.8em;padding:.8em}
+.old .g>p{padding:.6em;background:#c8d3e8;color:#1a3fa8;text-decoration:underline;line-height:2}
+.old .im{display:grid;place-items:center;height:6em;margin-bottom:.6em;background:repeating-linear-gradient(45deg,#bbb 0 6px,#ccc 6px 12px)}
+.new{display:flex;flex-direction:column;background:radial-gradient(120% 80% at 90% 20%,#5a0f1f,#0000 60%),#171719;color:#fff;clip-path:inset(0 0 0 var(--x))}
+.ba .new .bar{border-color:#fff2}
+.new .tn{display:flex;gap:1em;align-items:center;padding:1em 1.2em 0}.new .tn b{margin-right:auto;font:600 1.2em Bodoni,serif}
+.new .hd{margin:auto 0;padding:0 .55em;font:500 2.55em/1.02 Bodoni,serif;letter-spacing:-.02em}.new .hd i{color:#f0a9b1}
+.new .bk{align-self:flex-start;margin:0 1.2em;padding:.65em 1.3em;border-radius:3em;background:#fff;color:#171719;font-weight:600}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;padding:1.1em 1.2em 1.3em}
+.c3 i{height:4.4em;border-radius:.6em;background:linear-gradient(160deg,#9b1c33,#3d0812)}.c3 i:nth-child(2){background:linear-gradient(160deg,#e8c9a0,#8a5a35)}.c3 i:nth-child(3){background:linear-gradient(160deg,#f3ece6,#9d8f86)}
+.ba .line{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.ba .line::after{content:"";position:absolute;top:50%;left:50%;width:3.1em;height:3.1em;translate:-50% -50%;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") 50%/56% no-repeat;box-shadow:0 .3em 1em #0006}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba:focus-within{outline:3px solid var(--wine);outline-offset:3px}
+.page .bx{font-family:inherit;font-size:1em}
+.bx{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#cbb;overflow:hidden}
+.photo .bx img{position:absolute;inset:0;transition:opacity .8s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+/* On tall phone pages the whole box still shows, with the same satin blurred behind it. */
+.bx::before{content:"";position:absolute;inset:-2em;background:url(../img/box-closed.jpg) 50%/cover;filter:blur(1.2em)}
+.one .photo .bx img{object-fit:contain}
+.one .photo .bx img{-webkit-mask:linear-gradient(#0000 var(--f0),#000 var(--f1),#000 calc(100% - var(--f1)),#0000 calc(100% - var(--f0)));mask:linear-gradient(#0000 var(--f0),#000 var(--f1),#000 calc(100% - var(--f1)),#0000 calc(100% - var(--f0)))}
+.bx .o{transform:scale(1.12);opacity:0}
+.bx[aria-pressed=true] .c{opacity:0;transform:translateY(-7%) scale(1.06)}
+.bx[aria-pressed=true] .o{transform:none;opacity:1}
+.bx .hint{position:absolute;left:50%;bottom:1.6em;translate:-50% 0;padding:.7em 1.4em;border-radius:3em;background:#fffafaf2;color:var(--wine);font-weight:600;white-space:nowrap;box-shadow:0 .3em 1.2em #0003}
+.petals i{position:absolute;left:50%;top:46%;width:2.1em;height:1.5em;border-radius:80% 10% 80% 30%;background:linear-gradient(130deg,#f6b6c6,#d9738f);opacity:0}
+.bx[aria-pressed=true] .petals i{animation:petal 1.7s cubic-bezier(.15,.6,.4,1) var(--w)}
+.petals i:nth-child(1){--px:-13em;--py:-15em;--pr:200deg;--w:0s}.petals i:nth-child(2){--px:11em;--py:-17em;--pr:-160deg;--w:.05s}.petals i:nth-child(3){--px:-15em;--py:6em;--pr:260deg;--w:.1s}.petals i:nth-child(4){--px:14em;--py:3em;--pr:-240deg;--w:.02s}.petals i:nth-child(5){--px:-4em;--py:-20em;--pr:120deg;--w:.12s}.petals i:nth-child(6){--px:5em;--py:15em;--pr:-90deg;--w:.08s}
+@keyframes petal{0%{opacity:0;transform:none}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--px),var(--py)) rotate(var(--pr))}}
+.tm h2{margin-bottom:.2em}
+.key{display:flex;flex-wrap:wrap;gap:.2em 1.4em;margin-bottom:.8em}
+.key span::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.5em;border-radius:50%;background:var(--k)}
+.own{--k:#b3273f}.work{--k:#201c17}.lead{--k:#2f7a63}
+.rows{position:relative}
+.yrs{position:relative;height:1.7em;margin-left:9.6em;font-family:Bodoni,serif}
+.yrs span{position:absolute;translate:-50% 0}
+.rows button{display:grid;grid-template-columns:9.2em 1fr;gap:.4em;align-items:center;width:100%;min-height:1.94em;padding:0 0 0 .4em;border:0;border-radius:.4em;background:none;text-align:left;white-space:nowrap}
+.rows button i{position:relative;height:.72em;background:repeating-linear-gradient(90deg,#3f0b1822 0 1px,#0000 1px 23.53%)}
+.rows s{position:absolute;inset:0 auto;min-width:.6em;border-radius:1em;background:var(--k);transition:height .2s,inset .2s}
+.rows button:hover{background:#3f0b180d}
+.rows button[aria-pressed=true]{background:#f3d3cf;font-weight:650}
+.card{min-height:4.6em;margin-top:.8em;padding-top:.7em;border-top:1.5px solid var(--wine);font-size:1.08em;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:.45em;margin-top:1em}
+.chips button{min-height:2.45em;padding:0 .95em;border:1.5px solid #3f0b1845;border-radius:3em;background:none;font-weight:550}
+.chips button:hover{border-color:var(--wine)}
+.chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fffafa}
+.proof{min-height:11.5em;margin-top:1.3em}
+.proof a{display:flex;justify-content:space-between;padding:.5em 0;border-top:1px solid #3f0b1826;font-family:Bodoni,serif;font-size:1.3em;text-decoration:none}
+.proof a:hover{text-decoration:underline}.proof span{font-style:italic;font-size:.8em}
+.nt textarea{width:100%;height:20.4em;margin-top:1em;padding:.1em .6em;border:0;border-radius:.3em;resize:none;background:repeating-linear-gradient(#fffafb 0 1.94em,#e9a9bd 1.94em 2em);line-height:2;font-size:1.12em}
+.nt button{margin-top:1.1em;min-height:3em;padding:0 1.7em;border:0;border-radius:3em;background:#4a0c1d;color:#fff;font-weight:600}
 
 /* Without the script, or on paper, it's simply pages in order. */
 .desk>.page{max-width:560px;margin:0 auto 24px}
@@ -121,6 +207,12 @@ body.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
 .leaf>[data-side=left]::after{background:linear-gradient(270deg,#3f0b1838,#3f0b180d 5%,#0000 13%)}
 .leaf>.cover::after{background:linear-gradient(90deg,#0004,#0000 3.5%,#0003 5%,#0000 8%)}
 /* The stack of pages still to read, and the ones already read. */
+.leaf.drag{transition:none;z-index:200;cursor:grabbing}
+.leaf>*{touch-action:pan-y}
+/* A turned-up corner says there's more. */
+.leaf>.page:not(.cover)::before{content:"";position:absolute;z-index:3;right:0;bottom:0;width:0;height:0;background:linear-gradient(135deg,#0000 50%,#0000 50%),linear-gradient(135deg,#fff,#e9cfca 48%,#c99f9a 50%,var(--pink) 51%);box-shadow:-.2em -.2em .5em #3f0b1826;transition:width .25s,height .25s;pointer-events:none}
+.leaf>.page[data-side=left]:not(.cover)::before{right:auto;left:0;transform:scaleX(-1)}
+@media(hover:hover){.leaf>.page:hover::before{width:2.4em;height:2.4em}}
 .stack{position:absolute;top:5px;bottom:5px;background:repeating-linear-gradient(90deg,var(--paper) 0 1.5px,var(--edge) 1.5px 3px);transition:width .9s,opacity .3s;box-shadow:0 18px 40px #3f0b1845}
 .stack.r{left:100%;width:calc(var(--left)*1px);border-radius:0 3px 3px 0}
 .stack.l{right:100%;width:calc(var(--read)*1px);border-radius:3px 0 0 3px}
@@ -140,14 +232,14 @@ body.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
 .controls button:disabled{opacity:.35;cursor:default}
 .controls button.text{min-width:10em;padding:0 8px;background:none;color:var(--wine);font-weight:500;text-decoration:underline;text-decoration-color:#3f0b1855;text-underline-offset:.25em}
 .on.one .controls button.text{min-width:5em}
-.quick .leaf,.quick .book,.quick .stack,.quick .tabs a{transition:none!important}
+.quick .leaf,.quick .book,.quick .stack,.quick .shade,.quick .tabs a{transition:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .on.one .page .in{padding:2.1em 1.6em 2em}
 .on.one .photo .in{padding:0}
-.on.one .cover .in{padding:1.2em}
 .on.one .folio{display:none}
-.on.one .ct,.on.one .title h1{font-size:3.7em}
+.on.one .title h1{font-size:3.7em}.on.one .ct{font-size:2.75em}.on.one .label{left:9%;right:9%}
+.on.one .two{gap:0 1.1em}.on.one .sw{gap:.4em}.on.one .rows button{grid-template-columns:8.6em 1fr}.on.one .yrs{margin-left:9em}.on.one .play h2{font-size:2.2em}.on.one .ba{height:25em}.on.one .new .hd{font-size:2.1em}
 .on.one .end h2{font-size:3em}
 .on.one .mail{font-size:1.45em}
 @media print{.bar,.controls,.tabs{display:none!important}}
@@ -156,32 +248,36 @@ body.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
 <body>
 <header class="bar"><a href="../">Samantha Kossouoh</a><a href="../Samantha_Kossouoh_CV.pdf">Plain PDF version</a></header>
 <main class="desk">
-<section class="page cover" id="cover" data-n="0" data-ch="" aria-label="Cover"><div class="in"><div class="board"><p class="ct">Samantha<br>Kossouoh</p><p class="cs">Everything so far</p><p class="cv">Curriculum vitae</p></div></div></section>
+<section class="page cover" id="cover" data-n="0" data-ch="" aria-label="Cover"><div class="in"><div class="foil"></div><div class="label"><p class="ct">Samantha<br>Kossouoh</p><p class="cs">Everything so far</p></div></div></section>
 <section class="page photo" id="portrait" data-n="1" data-ch="" aria-label="Page 1"><div class="in"><img src="../img/samantha.jpg" width="580" height="725" alt="Samantha in a cream top, sitting against a limestone wall"></div></section>
-<section class="page title" id="about" data-n="2" data-ch="about" aria-label="Page 2"><div class="in"><h1>Samantha Kossouoh</h1><p class="lead">Informatics student specializing in Security, with a Business minor. I build and launch web apps, and I'm looking for a Summer 2027 internship.</p><p>This is the long version. Flip through it, or skip to a chapter from the contents.</p><p class="place">Bloomington, Indiana</p></div><p class="folio" aria-hidden="true">2</p></section>
-<section class="page toc" id="contents" data-n="3" data-ch="" aria-label="Page 3"><div class="in"><h2>Contents</h2><ol><li><a href="#about"><span>About the author</span><span class="n">2</span></a></li><li><a href="#school"><span>School</span><span class="n">4</span></a></li><li><a href="#interniq"><span>InternIQ</span><span class="n">6</span></a></li><li><a href="#gifta"><span>GIFTA</span><span class="n">8</span></a></li><li><a href="#trustline"><span>Trustline</span><span class="n">9</span></a></li><li><a href="#eharia"><span>Eharia</span><span class="n">10</span></a></li><li><a href="#ehiffect"><span>The Ehiffect</span><span class="n">12</span></a></li><li><a href="#class-projects"><span>Class projects</span><span class="n">13</span></a></li><li><a href="#work"><span>Work</span><span class="n">14</span></a></li><li><a href="#service"><span>Earlier work</span><span class="n">15</span></a></li><li><a href="#leadership"><span>Leadership</span><span class="n">16</span></a></li><li><a href="#community"><span>Community</span><span class="n">17</span></a></li><li><a href="#skills"><span>Skills and certificates</span><span class="n">18</span></a></li><li><a href="#index"><span>Index</span><span class="n">19</span></a></li><li><a href="#contact"><span>Contact</span><span class="n">20</span></a></li></ol></div><p class="folio" aria-hidden="true">3</p></section>
+<section class="page title" id="about" data-n="2" data-ch="about" aria-label="Page 2"><div class="in"><h1>Samantha Kossouoh</h1><p class="lead">Informatics student specializing in Security, with a Business minor. I build and launch web apps, and I'm looking for a Summer 2027 internship.</p><p>This is the long version, and you can play with it. Drag a page to turn it, and tap things.</p><p class="place">Bloomington, Indiana</p></div><p class="folio" aria-hidden="true">2</p></section>
+<section class="page toc" id="contents" data-n="3" data-ch="" aria-label="Page 3"><div class="in"><h2>Contents</h2><ol><li><a href="#about"><span>About the author</span><span class="n">2</span></a></li><li><a href="#school"><span>School</span><span class="n">4</span></a></li><li><a href="#interniq"><span>InternIQ</span><span class="n">6</span></a></li><li><a href="#gifta"><span>GIFTA</span><span class="n">8</span></a></li><li><a href="#trustline"><span>Trustline</span><span class="n">10</span></a></li><li><a href="#eharia"><span>Eharia</span><span class="n">12</span></a></li><li><a href="#ehiffect"><span>The Ehiffect</span><span class="n">14</span></a></li><li><a href="#timeline"><span>Timeline</span><span class="n">15</span></a></li><li><a href="#work"><span>Work</span><span class="n">16</span></a></li><li><a href="#service"><span>Earlier work</span><span class="n">17</span></a></li><li><a href="#leadership"><span>Leadership</span><span class="n">18</span></a></li><li><a href="#community"><span>Community</span><span class="n">19</span></a></li><li><a href="#class-projects"><span>Class projects</span><span class="n">20</span></a></li><li><a href="#skills"><span>Skills</span><span class="n">21</span></a></li><li><a href="#more"><span>Certificates and more</span><span class="n">22</span></a></li><li><a href="#contact"><span>Contact</span><span class="n">24</span></a></li></ol></div></section>
 <section class="page " id="school" data-n="4" data-ch="about" aria-label="Page 4"><div class="in"><h2>School</h2><h3>Indiana University Bloomington</h3><p class="by">Luddy School of Informatics, Computing and Engineering</p><p class="when">Expected May 2028</p><dl><div><dt>Degree</dt><dd>Bachelor of Science in Informatics</dd></div><div><dt>Cognate</dt><dd>Security</dd></div><div><dt>Minor</dt><dd>Business</dd></div><div><dt>Honors</dt><dd>Dean's List</dd></div></dl><h3 class="gap">Classes behind the projects</h3><ul><li>Analytical Foundations of Security</li><li>Information Infrastructure I, with Python and Flask web apps</li><li>Information Representation, with SQL and relational databases</li></ul></div><p class="folio" aria-hidden="true">4</p></section>
-<section class="page green pic" id="interniq-picture" data-n="5" data-ch="projects" aria-label="Page 5"><div class="in"><figure class="plate"><img src="../img/interniq.jpg" width="1264" height="846" alt="InternIQ home page: Know where you stand before you apply"><figcaption>InternIQ, live at interniq.work</figcaption></figure></div><p class="folio" aria-hidden="true">5</p></section>
-<section class="page " id="interniq" data-n="6" data-ch="projects" aria-label="Page 6"><div class="in"><h2>InternIQ</h2><p class="by">Founder and product lead, built with Claude Code</p><p class="when">November 2026 to now</p><ul><li>Founded and built a web app that helps college students tailor their resumes and track their internship applications</li><li>Launched the public beta in December 2026 using Next.js, Supabase and Vercel</li><li>Used the Claude API to compare a resume to a job posting, then scored the match with a set formula instead of letting the AI pick a number</li><li>Added checks that flag AI-written bullets with anything that wasn't in the original resume</li><li>Set up database rules so students only see their own information</li><li>Built a Chrome extension that drafts answers to application questions and never submits for the user</li></ul><p class="go"><a href="https://www.interniq.work">Open InternIQ</a></p></div><p class="folio" aria-hidden="true">6</p></section>
-<section class="page wine pic" id="gifta-picture" data-n="7" data-ch="projects" aria-label="Page 7"><div class="in"><figure class="plate"><img src="../img/gifta.jpg" width="1264" height="846" alt="GIFTA landing page in burgundy with hearts"><figcaption>GIFTA, wish lists that keep the secret</figcaption></figure></div><p class="folio" aria-hidden="true">7</p></section>
+<section class="page green ex" id="interniq-play" data-n="5" data-ch="projects" aria-label="Page 5"><div class="in"><div class="play iq"><h2>How do you match?</h2><p>A sample job. Tap what you have.</p><div class="dial"><svg viewBox="0 0 220 172" aria-hidden="true"><line x1="40.7" y1="150.0" x2="25.1" y2="159.0"/><line x1="37.6" y1="144.1" x2="21.3" y2="151.7"/><line x1="35.0" y1="137.9" x2="18.1" y2="144.2"/><line x1="32.9" y1="131.5" x2="15.6" y2="136.4"/><line x1="31.4" y1="125.0" x2="13.7" y2="128.4"/><line x1="30.4" y1="118.4" x2="12.5" y2="120.2"/><line x1="30.0" y1="111.7" x2="12.0" y2="112.1"/><line x1="30.2" y1="105.0" x2="12.2" y2="103.8"/><line x1="30.9" y1="98.3" x2="13.1" y2="95.7"/><line x1="32.1" y1="91.7" x2="14.6" y2="87.6"/><line x1="33.9" y1="85.3" x2="16.8" y2="79.7"/><line x1="36.3" y1="79.0" x2="19.7" y2="72.0"/><line x1="39.1" y1="72.9" x2="23.2" y2="64.6"/><line x1="42.5" y1="67.1" x2="27.3" y2="57.5"/><line x1="46.3" y1="61.6" x2="31.9" y2="50.7"/><line x1="50.5" y1="56.5" x2="37.2" y2="44.4"/><line x1="55.2" y1="51.7" x2="42.9" y2="38.6"/><line x1="60.3" y1="47.3" x2="49.1" y2="33.2"/><line x1="65.7" y1="43.4" x2="55.8" y2="28.4"/><line x1="71.5" y1="39.9" x2="62.8" y2="24.1"/><line x1="77.5" y1="36.9" x2="70.1" y2="20.5"/><line x1="83.7" y1="34.4" x2="77.8" y2="17.5"/><line x1="90.1" y1="32.5" x2="85.6" y2="15.1"/><line x1="96.7" y1="31.1" x2="93.7" y2="13.4"/><line x1="103.3" y1="30.3" x2="101.8" y2="12.3"/><line x1="110.0" y1="30.0" x2="110.0" y2="12.0"/><line x1="116.7" y1="30.3" x2="118.2" y2="12.3"/><line x1="123.3" y1="31.1" x2="126.3" y2="13.4"/><line x1="129.9" y1="32.5" x2="134.4" y2="15.1"/><line x1="136.3" y1="34.4" x2="142.2" y2="17.5"/><line x1="142.5" y1="36.9" x2="149.9" y2="20.5"/><line x1="148.5" y1="39.9" x2="157.2" y2="24.1"/><line x1="154.3" y1="43.4" x2="164.2" y2="28.4"/><line x1="159.7" y1="47.3" x2="170.9" y2="33.2"/><line x1="164.8" y1="51.7" x2="177.1" y2="38.6"/><line x1="169.5" y1="56.5" x2="182.8" y2="44.4"/><line x1="173.7" y1="61.6" x2="188.1" y2="50.7"/><line x1="177.5" y1="67.1" x2="192.7" y2="57.5"/><line x1="180.9" y1="72.9" x2="196.8" y2="64.6"/><line x1="183.7" y1="79.0" x2="200.3" y2="72.0"/><line x1="186.1" y1="85.3" x2="203.2" y2="79.7"/><line x1="187.9" y1="91.7" x2="205.4" y2="87.6"/><line x1="189.1" y1="98.3" x2="206.9" y2="95.7"/><line x1="189.8" y1="105.0" x2="207.8" y2="103.8"/><line x1="190.0" y1="111.7" x2="208.0" y2="112.1"/><line x1="189.6" y1="118.4" x2="207.5" y2="120.2"/><line x1="188.6" y1="125.0" x2="206.3" y2="128.4"/><line x1="187.1" y1="131.5" x2="204.4" y2="136.4"/><line x1="185.0" y1="137.9" x2="201.9" y2="144.2"/><line x1="182.4" y1="144.1" x2="198.7" y2="151.7"/><line x1="179.3" y1="150.0" x2="194.9" y2="159.0"/></svg><p role="status"><b>0</b><span>match</span></p></div><div class="two"><div><h3>Must-haves</h3><button type="button" class="sw" aria-pressed="true" data-w="2"><span>SQL</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-w="2"><span>Python</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-w="2"><span>A degree in progress</span><i></i></button><button type="button" class="sw" aria-pressed="false" data-w="2"><span>Working with data</span><i></i></button></div><div><h3>Nice to haves</h3><button type="button" class="sw" aria-pressed="false" data-w="1"><span>Power BI</span><i></i></button><button type="button" class="sw" aria-pressed="false" data-w="1"><span>Tableau</span><i></i></button><button type="button" class="sw" aria-pressed="false" data-w="1"><span>Cloud basics</span><i></i></button><button type="button" class="sw" aria-pressed="false" data-w="1"><span>Security classes</span><i></i></button></div></div><p class="note">InternIQ scores the same way: must-haves count more, and anyone can check the math.</p></div></div></section>
+<section class="page " id="interniq" data-n="6" data-ch="projects" aria-label="Page 6"><div class="in"><h2>InternIQ</h2><p class="by">Founder and product lead, built with Claude Code</p><p class="when">November 2026 to now</p><ul><li>Founded and built a web app that helps college students tailor their resumes and track their internship applications</li><li>Launched the public beta in December 2026 using Next.js, Supabase and Vercel</li><li>Used the Claude API to compare a resume to a job posting, then scored the match with a set formula instead of letting the AI pick a number</li><li>Added checks that flag AI-written bullets with anything that wasn't in the original resume</li><li>Set up database rules so students only see their own information</li><li>Built a Chrome extension that drafts answers to application questions and never submits for the user</li></ul><p class="go"><a href="https://www.interniq.work">Open InternIQ</a></p></div></section>
+<section class="page blush ex" id="gifta-play" data-n="7" data-ch="projects" aria-label="Page 7"><div class="in"><div class="play gf"><h2>Ava's birthday list</h2><div class="seg" role="group" aria-label="Whose view"><button type="button" aria-pressed="true">Your view</button><button type="button" aria-pressed="false">What Ava sees</button></div><ul><li><span class="em" aria-hidden="true">🕯️</span><span><b>Vanilla candle</b><small>$18</small></span><button type="button" aria-pressed="false" aria-label="Claim Vanilla candle">I'll get it</button></li><li><span class="em" aria-hidden="true">🧣</span><span><b>Satin scarf</b><small>$24</small></span><button type="button" aria-pressed="false" aria-label="Claim Satin scarf">I'll get it</button></li><li><span class="em" aria-hidden="true">📖</span><span><b>A good mystery</b><small>$16</small></span><button type="button" aria-pressed="false" aria-label="Claim A good mystery">I'll get it</button></li><li><span class="em" aria-hidden="true">🎟️</span><span><b>Concert tickets</b><small>Group gift</small></span><button type="button" aria-pressed="false" aria-label="Claim Concert tickets">I'll get it</button></li></ul><p class="note" role="status">Claim a gift, then check what Ava sees.</p></div></div><p class="folio" aria-hidden="true">7</p></section>
 <section class="page " id="gifta" data-n="8" data-ch="projects" aria-label="Page 8"><div class="in"><h2>GIFTA</h2><p class="by">Founder</p><ul><li>Built a Node.js wish list app where friends and family claim gifts anonymously, so nobody buys the same thing twice</li><li>Added group gifts, a holiday budget tracker, Secret Santa, Pinterest import and a home-screen version</li><li>Protected accounts with hashed passwords, sign-in limits, CSRF and SSRF protection, and file upload checks</li><li>Earned an A+ on SecurityHeaders.com, and it only collects usernames</li><li>Deployed it on Railway with automatic GitHub deployments and daily backups</li></ul><p class="go"><a href="https://gifta-production.up.railway.app/">Open GIFTA</a></p></div><p class="folio" aria-hidden="true">8</p></section>
-<section class="page ink split" id="trustline" data-n="9" data-ch="projects" aria-label="Page 9"><div class="in"><figure class="plate"><img style="object-position:50% 62%" src="../img/trustline-result.jpg" width="1332" height="1280" alt="Trustline checking interniq.work and giving it an A"><figcaption>InternIQ got an A, 7 out of 7</figcaption></figure><h2>Trustline</h2><p class="when">2026</p><ul><li>Built and launched a Python and Flask app that checks any live website for HTTPS and 6 security headers</li><li>Turned the results into an A to F grade, with each risk explained in plain English</li></ul><p class="go"><a href="https://trustline-guo4.onrender.com/">Open Trustline</a></p></div><p class="folio" aria-hidden="true">9</p></section>
-<section class="page split" id="eharia" data-n="10" data-ch="projects" aria-label="Page 10"><div class="in"><figure class="plate"><img src="../img/eharia.jpg" width="1264" height="838" alt="Eharia home page with a before and after slider"><figcaption>My web studio, named from my Idoma heritage</figcaption></figure><h2>Eharia</h2><p class="when">2026 to now</p><ul><li>Built a mobile-friendly studio site and set the packages and prices</li><li>Pitched redesigns in person to Bloomington businesses, mockup in hand</li><li>Building Scout, which finds businesses with weak websites</li></ul><p class="go"><a href="https://ssehki.github.io/eharia/">Open Eharia</a></p></div><p class="folio" aria-hidden="true">10</p></section>
-<section class="page photo" id="ehiffect-picture" data-n="11" data-ch="business" aria-label="Page 11"><div class="in"><img src="../img/ribbon.jpg" width="880" height="1090" alt="A pink gift box tied with a satin bow, from The Ehiffect home page"></div></section>
-<section class="page " id="ehiffect" data-n="12" data-ch="business" aria-label="Page 12"><div class="in"><h2>The Ehiffect</h2><p class="by">Founder and owner, Bloomington</p><p class="when">2025 to now</p><p class="figs"><span><b>86%</b> of clients come back</span><span><b>4.7</b> out of 5, client rating</span></p><ul><li>Founded and run a hair styling business for mostly college students; set the services, prices and brand myself</li><li>Built the booking website and bring in clients through TikTok and Instagram</li><li>Created client care kits and a reward program for repeat clients</li></ul><p class="go"><a href="https://ehiffect.hair">Open The Ehiffect</a></p></div><p class="folio" aria-hidden="true">12</p></section>
-<section class="page " id="class-projects" data-n="13" data-ch="projects" aria-label="Page 13"><div class="in"><h2>Class projects</h2><div class="job"><h3>Study Stars</h3><p class="by">INFO-I 308 team project</p><p class="when">2026</p><ul><li>Built the student, tutor and admin dashboards for a website that matches students with tutors, using SQL</li><li>Worked on the form and report with teammates in a shared GitHub repository</li></ul></div><div class="job"><h3>SHIELD</h3><p class="by">Security course team project</p><p class="when">2026</p><ul><li>Made a brochure on Bluetooth tracker stalking, for AirTag and Tile</li><li>Handled the citations and QR code, and coordinated demo day</li></ul></div></div><p class="folio" aria-hidden="true">13</p></section>
-<section class="page " id="work" data-n="14" data-ch="work" aria-label="Page 14"><div class="in"><h2>Work</h2><div class="job"><h3>Executive board member, media and publicity</h3><p class="by">The Yadah Company, remote</p><p class="when">January 2025 to now</p><ul><li>Run media and publicity for a 50+ member community organization</li><li>Plan and post content, and write updates in plain language</li><li>Set up and run ProPresenter and AV for live events</li></ul></div><div class="job"><h3>Medication coach, seasonal</h3><p class="by">Sevita, Fort Wayne</p><p class="when">2026 to now</p><ul><li>Follow strict procedures for giving and documenting medication</li><li>Keep confidential health information private</li></ul></div></div><p class="folio" aria-hidden="true">14</p></section>
-<section class="page " id="service" data-n="15" data-ch="work" aria-label="Page 15"><div class="in"><h2>Earlier work</h2><div class="job"><h3>Server, previously hostess</h3><p class="by">Pine Valley Country Club, Fort Wayne</p><p class="when">June 2023 to December 2025</p><ul><li>Served 100+ guests a shift in a private dining room</li><li>Moved up from hostess after a year and a half</li><li>Handled member concerns calmly and upsold premium menu items</li></ul></div><div class="job"><h3>Golf caddy</h3><p class="by">Fort Wayne Country Club</p><p class="when">June 2021 to June 2023</p><ul><li>Caddied one-on-one for 2+ seasons and earned repeat requests</li></ul></div><div class="job"><h3>Childcare provider</h3><p class="by">Family, Fort Wayne</p><p class="when">September 2020 to now</p><ul><li>Look after multiple cousins, from meals to rides</li></ul></div></div><p class="folio" aria-hidden="true">15</p></section>
-<section class="page " id="leadership" data-n="16" data-ch="leadership" aria-label="Page 16"><div class="in"><h2>Leadership</h2><div class="job"><h3>Secretary, Women in Cybersecurity</h3><p class="by">WiCyS at IU Bloomington</p><p class="when">November 2025 to now</p><ul><li>Take board notes and track action items for a 30+ member chapter</li><li>Help plan events on endpoint security, threat awareness and password safety</li></ul></div><div class="job"><h3>Resident Assistant, incoming</h3><p class="by">IU Residence Life</p><p class="when">2027 to 2028</p></div><div class="job"><h3>Founder, Culturwise</h3><p class="by">September 2023 to February 2026</p><p class="when">Ran 10+ events, including clothing drives, workshops and community gatherings</p><ul><li>Handled the budget, outreach and logistics</li></ul></div></div><p class="folio" aria-hidden="true">16</p></section>
-<section class="page " id="community" data-n="17" data-ch="leadership" aria-label="Page 17"><div class="in"><h2>Community</h2><div class="job"><h3>Fellow, Neal Marshall Leadership Academy</h3><p class="by">Gwen Paulk Class, IU Bloomington</p><p class="when">September 2024 to May 2025</p><ul><li>Picked as 1 of 29 students for a program on community organizing</li></ul></div><div class="job"><h3>Vice President of Advocacy, Indiana FCCLA</h3><p class="by">August 2022 to June 2023</p><p class="when">Led student wellness campaigns, and represented the chapter at regional and state events</p></div><div class="job"><h3>Tech team volunteer</h3><p class="by">Pathway Community Church, Fort Wayne</p><p class="when">2020 to now</p><ul><li>Run ProPresenter and AV for live services</li></ul></div></div><p class="folio" aria-hidden="true">17</p></section>
-<section class="page " id="skills" data-n="18" data-ch="index" aria-label="Page 18"><div class="in"><h2>Skills and certificates</h2><dl><div><dt>Security</dt><dd>Vulnerability scanning, risk assessment, threat modeling, network security, HTTP security headers</dd></div><div><dt>Development</dt><dd>Python, Flask, SQL, HTML/CSS, Node.js, Next.js, Supabase, Vercel, GitHub, Linux, Claude API</dd></div><div><dt>Business</dt><dd>Excel, Power BI, HubSpot, Google Ads, ServiceNow (familiar)</dd></div><div><dt>Marketing</dt><dd>TikTok, Instagram and LinkedIn content, brand positioning, publicity campaigns</dd></div><div><dt>Languages</dt><dd>English, French (conversational)</dd></div></dl><h3 class="gap">Certificates</h3><ul><li>Google Ads Search, November 2026</li><li>HubSpot Inbound, October 2026</li><li>Master Data Analyst, 10Alytics, October 2023</li><li>CompTIA Security+, in progress</li></ul></div><p class="folio" aria-hidden="true">18</p></section>
-<section class="page ix" id="index" data-n="19" data-ch="index" aria-label="Page 19"><div class="in"><h2>Index</h2><ul class="terms"><li><span>AV</span> <a href="#work" aria-label="AV, page 14">14</a>, <a href="#community" aria-label="AV, page 17">17</a></li><li><span>Booking website</span> <a href="#ehiffect" aria-label="Booking website, page 12">12</a></li><li><span>Budgets</span> <a href="#gifta" aria-label="Budgets, page 8">8</a>, <a href="#leadership" aria-label="Budgets, page 16">16</a></li><li><span>Chrome extension</span> <a href="#interniq" aria-label="Chrome extension, page 6">6</a></li><li><span>Claude API</span> <a href="#interniq" aria-label="Claude API, page 6">6</a>, <a href="#skills" aria-label="Claude API, page 18">18</a></li><li><span>Client care</span> <a href="#ehiffect" aria-label="Client care, page 12">12</a></li><li><span>Clothing drives</span> <a href="#leadership" aria-label="Clothing drives, page 16">16</a></li><li><span>Cybersecurity</span> <a href="#about" aria-label="Cybersecurity, page 2">2</a>, <a href="#school" aria-label="Cybersecurity, page 4">4</a>, <a href="#class-projects" aria-label="Cybersecurity, page 13">13</a>, <a href="#leadership" aria-label="Cybersecurity, page 16">16</a>, <a href="#skills" aria-label="Cybersecurity, page 18">18</a></li><li><span>Databases</span> <a href="#school" aria-label="Databases, page 4">4</a>, <a href="#interniq" aria-label="Databases, page 6">6</a>, <a href="#class-projects" aria-label="Databases, page 13">13</a>, <a href="#skills" aria-label="Databases, page 18">18</a></li><li><span>Events</span> <a href="#work" aria-label="Events, page 14">14</a>, <a href="#leadership" aria-label="Events, page 16">16</a>, <a href="#community" aria-label="Events, page 17">17</a></li><li><span>Flask</span> <a href="#school" aria-label="Flask, page 4">4</a>, <a href="#trustline" aria-label="Flask, page 9">9</a>, <a href="#skills" aria-label="Flask, page 18">18</a></li><li><span>GitHub</span> <a href="#gifta" aria-label="GitHub, page 8">8</a>, <a href="#class-projects" aria-label="GitHub, page 13">13</a>, <a href="#skills" aria-label="GitHub, page 18">18</a></li><li><span>Google Ads</span> <a href="#skills" aria-label="Google Ads, page 18">18</a></li><li><span>HTML/CSS</span> <a href="#skills" aria-label="HTML/CSS, page 18">18</a></li><li><span>HTTPS</span> <a href="#trustline" aria-label="HTTPS, page 9">9</a></li><li><span>HubSpot</span> <a href="#skills" aria-label="HubSpot, page 18">18</a></li><li><span>Idoma</span> <a href="#eharia" aria-label="Idoma, page 10">10</a></li><li><span>Instagram</span> <a href="#ehiffect" aria-label="Instagram, page 12">12</a>, <a href="#skills" aria-label="Instagram, page 18">18</a></li><li><span>Next.js</span> <a href="#interniq" aria-label="Next.js, page 6">6</a>, <a href="#skills" aria-label="Next.js, page 18">18</a></li><li><span>Node.js</span> <a href="#gifta" aria-label="Node.js, page 8">8</a>, <a href="#skills" aria-label="Node.js, page 18">18</a></li><li><span>Passwords</span> <a href="#gifta" aria-label="Passwords, page 8">8</a>, <a href="#leadership" aria-label="Passwords, page 16">16</a></li><li><span>Pinterest</span> <a href="#gifta" aria-label="Pinterest, page 8">8</a></li><li><span>Power BI</span> <a href="#skills" aria-label="Power BI, page 18">18</a></li><li><span>Pricing</span> <a href="#eharia" aria-label="Pricing, page 10">10</a>, <a href="#ehiffect" aria-label="Pricing, page 12">12</a></li><li><span>Python</span> <a href="#school" aria-label="Python, page 4">4</a>, <a href="#trustline" aria-label="Python, page 9">9</a>, <a href="#skills" aria-label="Python, page 18">18</a></li><li><span>Railway</span> <a href="#gifta" aria-label="Railway, page 8">8</a></li><li><span>Secret Santa</span> <a href="#gifta" aria-label="Secret Santa, page 8">8</a></li><li><span>Supabase</span> <a href="#interniq" aria-label="Supabase, page 6">6</a>, <a href="#skills" aria-label="Supabase, page 18">18</a></li><li><span>TikTok</span> <a href="#ehiffect" aria-label="TikTok, page 12">12</a>, <a href="#skills" aria-label="TikTok, page 18">18</a></li><li><span>Vercel</span> <a href="#interniq" aria-label="Vercel, page 6">6</a>, <a href="#skills" aria-label="Vercel, page 18">18</a></li><li><span>Wish lists</span> <a href="#gifta-picture" aria-label="Wish lists, page 7">7</a>, <a href="#gifta" aria-label="Wish lists, page 8">8</a></li><li><span>Workshops</span> <a href="#leadership" aria-label="Workshops, page 16">16</a></li></ul></div><p class="folio" aria-hidden="true">19</p></section>
-<section class="page wine end" id="contact" data-n="20" data-ch="index" aria-label="Page 20"><div class="in"><h2>The next chapter is open.</h2><p>I'm looking for a Summer 2027 internship.</p><p class="mail"><a href="mailto:samanthakossouoh@proton.me">samanthakossouoh<wbr>@proton.me</a></p><p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a></p><p><a href="../Samantha_Kossouoh_CV.pdf">The two-page PDF</a></p></div><p class="folio" aria-hidden="true">20</p></section>
-<section class="page cover backc" id="back" data-n="21" data-ch="" aria-label="Back cover"><div class="in"><div class="board"></div></div></section>
+<section class="page ink ex" id="trustline-play" data-n="9" data-ch="projects" aria-label="Page 9"><div class="in"><div class="play tl"><h2>Break this website</h2><p>Switch off a protection and watch the grade.</p><div class="grade" role="status"><b>A</b><span>7 of 7 checks passed</span></div><button type="button" class="sw" aria-pressed="true" data-why="Without it, your data travels in plain text."><span>HTTPS</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, your connection can get quietly downgraded."><span>HSTS</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, bad code that sneaks in can run in your browser."><span>Content-Security-Policy</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, another site can hide this page inside theirs."><span>X-Frame-Options</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, a harmful file can pose as a safe one."><span>X-Content-Type-Options</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, your page address can leak to the next site."><span>Referrer-Policy</span><i></i></button><button type="button" class="sw" aria-pressed="true" data-why="Without it, the rules on your camera and mic are looser."><span>Permissions-Policy</span><i></i></button><p class="note" role="status">Every site makes silent promises. Trustline checks them.</p></div></div><p class="folio" aria-hidden="true">9</p></section>
+<section class="page " id="trustline" data-n="10" data-ch="projects" aria-label="Page 10"><div class="in"><h2>Trustline</h2><p class="by">Website security analyzer</p><p class="when">2026</p><ul><li>Built and launched a Python and Flask app that checks any live website for HTTPS and 6 security headers, including HSTS and CSP</li><li>Turned the results into an A to F grade, so site owners know what to fix</li><li>Explained each risk in plain English for people who aren't technical</li><li>Ran InternIQ through it, and it got an A, 7 out of&nbsp;7</li></ul><p class="go"><a href="https://trustline-guo4.onrender.com/">Open Trustline</a></p></div><p class="folio" aria-hidden="true">10</p></section>
+<section class="page paperpink ex" id="eharia-play" data-n="11" data-ch="projects" aria-label="Page 11"><div class="in"><div class="play eh"><h2>Drag to fix it</h2><div class="ba"><div class="old"><p class="bar">yourbusiness.com</p><p class="ttl">Welcome To Our Website!!!</p><p class="mq">★ NOW OPEN SUNDAYS ★ call for hours ★</p><div class="g"><p>Home<br>About Us<br>Menu (PDF)<br>Contact<br>Links</p><div><p class="im">image loading...</p><p>Established 2009. Please call during business hours to place an order or ask about our services.</p></div></div></div><div class="new"><p class="bar">yourbusiness.com</p><p class="tn"><b>Your Business</b><span>Menu</span><span>Visit</span><span>Book</span></p><p class="hd">Bloomington's favorite spot, <i>now one tap away.</i></p><p class="bk">Book or order now</p><div class="c3"><i></i><i></i><i></i></div></div><span class="line"></span><input type="range" min="4" max="96" value="52" aria-label="Before and after a redesign"></div><p class="note">An example of a typical redesign, not a real client.</p></div></div><p class="folio" aria-hidden="true">11</p></section>
+<section class="page " id="eharia" data-n="12" data-ch="projects" aria-label="Page 12"><div class="in"><h2>Eharia</h2><p class="by">Founder and web developer. The name comes from my Idoma heritage.</p><p class="when">2026 to now</p><ul><li>Built a mobile-friendly studio site with before-and-after redesigns, service packages and a contact form</li><li>Designed website demos and set tiered prices for small businesses</li><li>Pitched redesigns in person to Bloomington businesses, and brought a custom mockup and written agreement to a local shop</li><li>Building Eharia Scout, an app that finds local businesses with weak websites and checks each site before I pitch</li></ul><p class="go"><a href="https://ssehki.github.io/eharia/">Open Eharia</a></p></div><p class="folio" aria-hidden="true">12</p></section>
+<section class="page photo ex" id="ehiffect-play" data-n="13" data-ch="business" aria-label="Page 13"><div class="in"><button type="button" class="play bx" aria-pressed="false" aria-label="Open the gift box"><img class="o" src="../img/box-open.jpg" width="1050" height="1407" alt="Inside the box: a satin bonnet, hair oil and a thank-you card in pink tissue"><img class="c" src="../img/box-closed.jpg" width="1050" height="1407" alt="My pink gift box, tied with a satin ribbon"><span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hint">Tap to open it</span></button></div></section>
+<section class="page " id="ehiffect" data-n="14" data-ch="business" aria-label="Page 14"><div class="in"><h2>The Ehiffect</h2><p class="by">Founder and owner, Bloomington</p><p class="when">2025 to now</p><p class="figs"><span><b>86%</b> of clients come back</span><span><b>4.7</b> out of 5, client rating</span></p><ul><li>Founded and run a hair styling business for mostly college students; set the services, prices and brand myself</li><li>Built the booking website and bring in clients through TikTok and Instagram</li><li>Created client care kits and a reward program for repeat clients</li></ul><p class="go"><a href="https://ehiffect.hair">Open The Ehiffect</a></p></div><p class="folio" aria-hidden="true">14</p></section>
+<section class="page ex" id="timeline" data-n="15" data-ch="work" aria-label="Page 15"><div class="in"><div class="play tm"><h2>Seven years, one page</h2><p class="key"><span class="own">My own</span><span class="work">Jobs</span><span class="lead">Leadership</span></p><div class="rows"><p class="yrs" aria-hidden="true"><span style="left:0.0%">2020</span><span style="left:23.5%">2022</span><span style="left:47.1%">2024</span><span style="left:70.6%">2026</span><span style="left:94.1%">2028</span></p><button type="button" class="lead" aria-pressed="false" data-t="Pathway Community Church, 2020 to now. ProPresenter and AV for live services."><span>Church tech team</span><i><s style="left:0.0%;width:82.4%"></s></i></button><button type="button" class="work" aria-pressed="false" data-t="Family, September 2020 to now. Looking after multiple cousins."><span>Childcare</span><i><s style="left:8.2%;width:74.1%"></s></i></button><button type="button" class="work" aria-pressed="false" data-t="Fort Wayne Country Club, June 2021 to June 2023. Earned repeat requests."><span>Golf caddy</span><i><s style="left:17.1%;width:23.5%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="Vice President of Advocacy, August 2022 to June 2023. Led student wellness campaigns."><span>FCCLA</span><i><s style="left:30.6%;width:10.0%"></s></i></button><button type="button" class="work" aria-pressed="false" data-t="June 2023 to December 2025. Started as a hostess, moved up to server."><span>Pine Valley</span><i><s style="left:40.6%;width:29.8%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="Founder, September 2023 to February 2026. Ran 10+ community events."><span>Culturwise</span><i><s style="left:43.5%;width:28.8%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="Fellow, September 2024 to May 2025. Picked as 1 of 29 students."><span>Neal Marshall</span><i><s style="left:55.3%;width:8.2%"></s></i></button><button type="button" class="own" aria-pressed="true" data-t="Founder, 2025 to now. 86% of clients come back."><span>The Ehiffect</span><i><s style="left:58.8%;width:23.5%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="Executive board, January 2025 to now. Media and publicity for 50+ members."><span>The Yadah Company</span><i><s style="left:59.4%;width:22.9%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="Secretary, November 2025 to now. A 30+ member cybersecurity chapter."><span>WiCyS</span><i><s style="left:69.1%;width:13.3%"></s></i></button><button type="button" class="work" aria-pressed="false" data-t="Medication coach, 2026 to now, seasonal. Strict procedures, private information."><span>Sevita</span><i><s style="left:75.9%;width:6.5%"></s></i></button><button type="button" class="own" aria-pressed="false" data-t="Founder, November 2026 to now. In public beta at interniq.work."><span>InternIQ</span><i><s style="left:80.8%;width:1.5%"></s></i></button><button type="button" class="lead" aria-pressed="false" data-t="IU Residence Life, 2027 to 2028. Chosen for next school year."><span>Resident Assistant</span><i><s style="left:89.4%;width:9.4%"></s></i></button></div><p class="card" role="status"></p></div></div><p class="folio" aria-hidden="true">15</p></section>
+<section class="page " id="work" data-n="16" data-ch="work" aria-label="Page 16"><div class="in"><h2>Work</h2><div class="job"><h3>Executive board member, media and publicity</h3><p class="by">The Yadah Company, remote</p><p class="when">January 2025 to now</p><ul><li>Run media and publicity for a 50+ member community organization</li><li>Plan and post content, and write updates in plain language</li><li>Set up and run ProPresenter and AV for live events</li></ul></div><div class="job"><h3>Medication coach, seasonal</h3><p class="by">Sevita, Fort Wayne</p><p class="when">2026 to now</p><ul><li>Follow strict procedures for giving and documenting medication</li><li>Keep confidential health information private</li></ul></div></div><p class="folio" aria-hidden="true">16</p></section>
+<section class="page " id="service" data-n="17" data-ch="work" aria-label="Page 17"><div class="in"><h2>Earlier work</h2><div class="job"><h3>Server, previously hostess</h3><p class="by">Pine Valley Country Club, Fort Wayne</p><p class="when">June 2023 to December 2025</p><ul><li>Served 100+ guests a shift in a private dining room</li><li>Moved up from hostess after a year and a half</li><li>Handled member concerns calmly and upsold premium menu items</li></ul></div><div class="job"><h3>Golf caddy</h3><p class="by">Fort Wayne Country Club</p><p class="when">June 2021 to June 2023</p><ul><li>Caddied one-on-one for 2+ seasons and earned repeat requests</li></ul></div><div class="job"><h3>Childcare provider</h3><p class="by">Family, Fort Wayne</p><p class="when">September 2020 to now</p><ul><li>Look after multiple cousins, from meals to rides</li></ul></div></div><p class="folio" aria-hidden="true">17</p></section>
+<section class="page " id="leadership" data-n="18" data-ch="leadership" aria-label="Page 18"><div class="in"><h2>Leadership</h2><div class="job"><h3>Secretary, Women in Cybersecurity</h3><p class="by">WiCyS at IU Bloomington</p><p class="when">November 2025 to now</p><ul><li>Take board notes and track action items for a 30+ member chapter</li><li>Help plan events on endpoint security, threat awareness and password safety</li></ul></div><div class="job"><h3>Resident Assistant, incoming</h3><p class="by">IU Residence Life</p><p class="when">2027 to 2028</p></div><div class="job"><h3>Founder, Culturwise</h3><p class="by">Fort Wayne</p><p class="when">September 2023 to February 2026</p><ul><li>Ran 10+ events, including clothing drives, workshops and community gatherings</li><li>Handled the budget, outreach and logistics</li></ul></div></div><p class="folio" aria-hidden="true">18</p></section>
+<section class="page " id="community" data-n="19" data-ch="leadership" aria-label="Page 19"><div class="in"><h2>Community</h2><div class="job"><h3>Fellow, Neal Marshall Leadership Academy</h3><p class="by">Gwen Paulk Class, IU Bloomington</p><p class="when">September 2024 to May 2025</p><ul><li>Picked as 1 of 29 students for a program on community organizing</li></ul></div><div class="job"><h3>Vice President of Advocacy, Indiana FCCLA</h3><p class="by">Fort Wayne</p><p class="when">August 2022 to June 2023</p><ul><li>Led student wellness campaigns, and represented the chapter at regional and state events</li></ul></div><div class="job"><h3>Tech team volunteer</h3><p class="by">Pathway Community Church, Fort Wayne</p><p class="when">2020 to now</p><ul><li>Run ProPresenter and AV for live services</li></ul></div></div><p class="folio" aria-hidden="true">19</p></section>
+<section class="page " id="class-projects" data-n="20" data-ch="projects" aria-label="Page 20"><div class="in"><h2>Class projects</h2><div class="job"><h3>Study Stars</h3><p class="by">INFO-I 308 team project</p><p class="when">2026</p><ul><li>Built the student, tutor and admin dashboards for a website that matches students with tutors, using SQL</li><li>Worked on the form and report with teammates in a shared GitHub repository</li></ul></div><div class="job"><h3>SHIELD</h3><p class="by">Security course team project</p><p class="when">2026</p><ul><li>Made a brochure on Bluetooth tracker stalking, for AirTag and Tile</li><li>Handled the citations and QR code, and coordinated demo day</li></ul></div></div><p class="folio" aria-hidden="true">20</p></section>
+<section class="page ex sk" id="skills" data-n="21" data-ch="skills" aria-label="Page 21"><div class="in"><div class="play"><h2>Skills, with proof</h2><p>Tap one to see where I used it.</p><div class="chips"><button type="button" aria-pressed="true" data-p="&lt;a href=&quot;#school&quot;&gt;School&lt;span&gt;page 4&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#trustline&quot;&gt;Trustline&lt;span&gt;page 10&lt;/span&gt;&lt;/a&gt;">Python</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#school&quot;&gt;School&lt;span&gt;page 4&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#trustline&quot;&gt;Trustline&lt;span&gt;page 10&lt;/span&gt;&lt;/a&gt;">Flask</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#school&quot;&gt;School&lt;span&gt;page 4&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#class-projects&quot;&gt;Class projects&lt;span&gt;page 20&lt;/span&gt;&lt;/a&gt;">SQL</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#gifta&quot;&gt;GIFTA&lt;span&gt;page 8&lt;/span&gt;&lt;/a&gt;">Node.js</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Next.js</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Supabase</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Vercel</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#gifta&quot;&gt;GIFTA&lt;span&gt;page 8&lt;/span&gt;&lt;/a&gt;">Railway</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#gifta&quot;&gt;GIFTA&lt;span&gt;page 8&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#class-projects&quot;&gt;Class projects&lt;span&gt;page 20&lt;/span&gt;&lt;/a&gt;">GitHub</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Claude API</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Claude Code</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#gifta&quot;&gt;GIFTA&lt;span&gt;page 8&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#trustline&quot;&gt;Trustline&lt;span&gt;page 10&lt;/span&gt;&lt;/a&gt;">HTTPS and security headers</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#gifta&quot;&gt;GIFTA&lt;span&gt;page 8&lt;/span&gt;&lt;/a&gt;">Passwords and sign-in</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#school&quot;&gt;School&lt;span&gt;page 4&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#interniq&quot;&gt;InternIQ&lt;span&gt;page 6&lt;/span&gt;&lt;/a&gt;">Databases</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#eharia&quot;&gt;Eharia&lt;span&gt;page 12&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#ehiffect&quot;&gt;The Ehiffect&lt;span&gt;page 14&lt;/span&gt;&lt;/a&gt;">Pricing</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#eharia&quot;&gt;Eharia&lt;span&gt;page 12&lt;/span&gt;&lt;/a&gt;">Pitching</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#ehiffect&quot;&gt;The Ehiffect&lt;span&gt;page 14&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#work&quot;&gt;Work&lt;span&gt;page 16&lt;/span&gt;&lt;/a&gt;">Content</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#more&quot;&gt;Certificates&lt;span&gt;page 22&lt;/span&gt;&lt;/a&gt;">Google Ads</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#more&quot;&gt;Certificates&lt;span&gt;page 22&lt;/span&gt;&lt;/a&gt;">HubSpot</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#work&quot;&gt;Work&lt;span&gt;page 16&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#community&quot;&gt;Community&lt;span&gt;page 19&lt;/span&gt;&lt;/a&gt;">ProPresenter and AV</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#work&quot;&gt;Work&lt;span&gt;page 16&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#leadership&quot;&gt;Leadership&lt;span&gt;page 18&lt;/span&gt;&lt;/a&gt;&lt;a href=&quot;#community&quot;&gt;Community&lt;span&gt;page 19&lt;/span&gt;&lt;/a&gt;">Event planning</button><button type="button" aria-pressed="false" data-p="&lt;a href=&quot;#ehiffect&quot;&gt;The Ehiffect&lt;span&gt;page 14&lt;/span&gt;&lt;/a&gt;">Client care</button></div><div class="proof" role="status"></div></div></div><p class="folio" aria-hidden="true">21</p></section>
+<section class="page " id="more" data-n="22" data-ch="skills" aria-label="Page 22"><div class="in"><h2>Certificates and more</h2><ul><li>Google Ads Search, Google, November 2026</li><li>HubSpot Inbound, HubSpot, October 2026</li><li>Master Data Analyst, 10Alytics, October 2023</li><li>CompTIA Security+, in progress</li></ul><h3 class="gap">Also comfortable with</h3><dl><div><dt>Security</dt><dd>Vulnerability scanning, risk assessment, threat modeling, network security</dd></div><div><dt>Data</dt><dd>Excel, Power BI, data visualization</dd></div><div><dt>Tools</dt><dd>Linux, Microsoft 365, ServiceNow (familiar)</dd></div><div><dt>Marketing</dt><dd>Brand positioning, publicity campaigns, customer loyalty programs</dd></div><div><dt>Languages</dt><dd>English, French (conversational)</dd></div></dl></div><p class="folio" aria-hidden="true">22</p></section>
+<section class="page blush ex" id="note" data-n="23" data-ch="skills" aria-label="Page 23"><div class="in"><form class="play nt"><h2>Leave me a note</h2><p>It opens in your email, ready to send.</p><label class="sr" for="n1">Your note</label><textarea id="n1" maxlength="1200" placeholder="Hi Samantha,"></textarea><button type="submit">Send it</button></form></div><p class="folio" aria-hidden="true">23</p></section>
+<section class="page wine end" id="contact" data-n="24" data-ch="skills" aria-label="Page 24"><div class="in"><h2>The next chapter is open.</h2><p>I'm looking for a Summer 2027 internship.</p><p class="mail"><a href="mailto:samanthakossouoh@proton.me">samanthakossouoh<wbr>@proton.me</a></p><p><a href="https://www.linkedin.com/in/samantha-k-3143b5325/">LinkedIn</a></p><p><a href="../Samantha_Kossouoh_CV.pdf">The two-page PDF</a></p></div></section>
+<section class="page cover backc" id="back" data-n="25" data-ch="" aria-label="Back cover"><div class="in"><div class="foil"></div></div></section>
 
 </main>
 <div class="controls"><button type="button" class="line" id="prev">Back</button><button type="button" class="text" id="where"></button><button type="button" id="next">Open the book</button></div>
-<nav class="tabs" aria-label="Chapters"><a href="#about" data-ch="about" data-at="2" style="--k:0">About</a><a href="#interniq-picture" data-ch="projects" data-at="5" style="--k:1">Projects</a><a href="#ehiffect-picture" data-ch="business" data-at="11" style="--k:2">Business</a><a href="#work" data-ch="work" data-at="14" style="--k:3">Work</a><a href="#leadership" data-ch="leadership" data-at="16" style="--k:4">Leadership</a><a href="#skills" data-ch="index" data-at="18" style="--k:5">Skills</a></nav>
+<nav class="tabs" aria-label="Chapters"><a href="#about" data-ch="about" data-at="2" style="--k:0">About</a><a href="#interniq-play" data-ch="projects" data-at="5" style="--k:1">Projects</a><a href="#ehiffect-play" data-ch="business" data-at="13" style="--k:2">Business</a><a href="#timeline" data-ch="work" data-at="15" style="--k:3">Work</a><a href="#leadership" data-ch="leadership" data-at="18" style="--k:4">Leadership</a><a href="#skills" data-ch="skills" data-at="21" style="--k:5">Skills</a></nav>
 <p class="sr" role="status" id="say"></p>
 <script>
 (() => {
@@ -218,8 +314,22 @@ body.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
     const pw = one ? Math.min(w - 44, ph * .8) : ph * .79;
     body.style.setProperty('--ph', ph + 'px'); body.style.setProperty('--pw', pw + 'px');
     body.style.setProperty('--fs', (one ? Math.max(15, Math.min(18, pw / 23)) : ph / 42.5) + 'px');
-    go(cur, true);
+    const img = pw * 1407 / 1050, gap = Math.max(0, (ph - img) / 2 / ph * 100);
+    body.style.setProperty('--f0', gap + '%'); body.style.setProperty('--f1', (gap ? gap + 7 : 0) + '%');
+    fit(); go(cur, true);
   }
+
+  // Fill each page: grow its type until it's nearly full, within reason.
+  function fit() {
+    pages.forEach((p) => {
+      if (/cover|photo/.test(p.className)) return;
+      const el = p.firstElementChild, ex = p.classList.contains('ex'), room = p.clientHeight;
+      let z = one ? 1.08 : ex ? 1.12 : 1.2;
+      const low = one ? .92 : .86;
+      for (; z > low; z -= .02) { p.style.setProperty('--z', z); if (el.scrollHeight <= room + 1 && el.firstElementChild.scrollWidth <= el.clientWidth + 1) break; }
+    });
+  }
+  if (document.fonts) document.fonts.ready.then(() => { if (leaves.length) fit(); });
 
   function go(n, quick) {
     n = Math.max(0, Math.min(last, n));
@@ -263,26 +373,99 @@ body.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
   $('#where').onclick = () => go(pages.findIndex((p) => p.id === 'contents')); $('#next').onclick = next; $('#prev').onclick = prev;
   addEventListener('resize', size);
   addEventListener('hashchange', () => { const i = pages.findIndex((p) => '#' + p.id === location.hash); if (i >= 0) go(i); });
-  addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft' && turned) prev(); });
+  addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') next(); if (e.key === 'ArrowLeft' && turned) prev(); });
+  // Take hold of a page and pull. It follows your hand, then falls to whichever side is closer.
+  const toy = 'button,input,textarea,label,select';
+  let hold = null, dragged = false;
+  book.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (e.button || e.target.closest(toy) && !e.target.closest('.bx')) return;
+    hold = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  });
+  addEventListener('pointermove', (e) => {
+    book.style.setProperty('--mx', e.clientX - book.getBoundingClientRect().left - (one ? 0 : book.clientWidth / 2) + 'px');
+    book.style.setProperty('--my', e.clientY - book.getBoundingClientRect().top + 'px');
+    if (!hold || e.pointerId !== hold.id) return;
+    const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+    if (!hold.leaf) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+      const fwd = dx < 0, leaf = fwd ? leaves[turned] : leaves[turned - 1];
+      if (!leaf || (one && fwd && turned === last)) { hold = null; return; }
+      hold.fwd = fwd; hold.leaf = leaf; dragged = true; leaf.classList.add('drag');
+      if (e.pointerType === 'mouse') getSelection().removeAllRanges();
+      body.style.userSelect = 'none';
+    }
+    const w = book.clientWidth * (one ? .9 : .85);
+    hold.p = Math.max(0, Math.min(1, (hold.fwd ? -dx : dx) / w));
+    hold.leaf.style.transform = `rotateY(${-180 * (hold.fwd ? hold.p : 1 - hold.p)}deg)`;
+  });
+  function drop(e) {
+    const h = hold; hold = null;
+    if (!h || !h.leaf) return;
+    const quick = Math.abs(e.clientX - h.x) / Math.max(1, e.timeStamp - h.t) > .45;
+    h.leaf.offsetWidth; h.leaf.classList.remove('drag'); body.style.userSelect = '';
+    requestAnimationFrame(() => { h.leaf.style.transform = ''; if (e.type === 'pointerup' && (h.p > .3 || quick && h.p > .03)) h.fwd ? next() : prev(); });
+  }
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  book.addEventListener('dragstart', (e) => e.preventDefault());
+
   book.addEventListener('click', (e) => {
+    if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; return; }
     const a = e.target.closest('a');
     if (a) {
       const i = a.hash && a.origin + a.pathname === location.origin + location.pathname ? pages.findIndex((p) => '#' + p.id === a.hash) : -1;
       if (i >= 0) { e.preventDefault(); go(i); }
       return;
     }
-    if (getSelection().toString()) return;
+    if (e.target.closest('.play') || getSelection().toString()) return;
     const page = e.target.closest('.page');
     if (page && !one) page.dataset.side === 'left' ? prev() : next();
     else if (page && turned === 0) next();
+  }, true);
+
+  // ---- Things to play with ----
+  const on = (b) => b.getAttribute('aria-pressed') === 'true', set = (b, v) => b.setAttribute('aria-pressed', v);
+  const all = (q, el = document) => [...el.querySelectorAll(q)];
+  const press = (q, fn) => all(q).forEach((b) => b.addEventListener('click', () => fn(b)));
+
+  const score = () => {
+    let got = 0, of = 0;
+    all('.iq .sw').forEach((b) => { of += +b.dataset.w; if (on(b)) got += +b.dataset.w; });
+    const to = Math.round(100 * got / of), n = $('.dial b'), from = +n.textContent, t0 = performance.now();
+    all('.dial line').forEach((l, i) => l.classList.toggle('on', to > 0 && i * 2 <= to));
+    const run = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 380)); if (n.dataset.to === String(to)) { n.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(run); } };
+    n.dataset.to = to; requestAnimationFrame(run);
+  };
+  press('.iq .sw', (b) => { set(b, !on(b)); score(); }); score();
+
+  const gifts = all('.gf li button'), say = $('.gf .note'), views = all('.gf .seg button');
+  const gift = () => {
+    const ava = on(views[1]), n = gifts.filter(on).length;
+    $('.gf ul').classList.toggle('ava', ava);
+    gifts.forEach((b) => { b.textContent = on(b) ? 'You got it' : "I'll get it"; b.disabled = ava; });
+    say.textContent = ava ? (n ? `Ava has no idea you picked ${n === 1 ? 'one' : n}. That's the whole point.` : 'Ava just sees her list.') : n ? `Claimed, so nobody buys ${n === 1 ? 'it' : 'them'} twice. Now check what Ava sees.` : 'Claim a gift, then check what Ava sees.';
+  };
+  press('.gf li button', (b) => { set(b, !on(b)); gift(); });
+  press('.gf .seg button', (b) => { views.forEach((v) => set(v, v === b)); gift(); });
+
+  const checks = all('.tl .sw'), box = $('.grade');
+  press('.tl .sw', (b) => {
+    set(b, !on(b));
+    const n = checks.filter(on).length, pct = n / 7, g = pct >= .9 ? 'A' : pct >= .7 ? 'B' : pct >= .5 ? 'C' : pct >= .3 ? 'D' : 'F';
+    if ($('.grade b').textContent !== g) { box.classList.remove('pop'); box.offsetWidth; box.classList.add('pop'); }
+    $('.grade b').textContent = g; $('.grade span').textContent = `${n} of 7 checks passed`;
+    const off = on(b) ? checks.find((c) => !on(c)) : b;
+    $('.tl .note').textContent = off ? `${off.textContent} is off. ${off.dataset.why}` : 'All protected again.';
+    box.style.setProperty('--g', { A: '#e4bd62', B: '#a5c39a', C: '#e8a75a', D: '#e8a75a', F: '#ef7a6d' }[g]);
   });
-  let x = null, y = 0;
-  desk.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true });
-  desk.addEventListener('touchend', (e) => {
-    if (x === null) return;
-    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0 && turned < (one ? last : leaves.length)) next(); if (dx > 0 && turned) prev(); }
-  }, { passive: true });
+
+  $('.ba input').addEventListener('input', (e) => $('.ba').style.setProperty('--x', e.target.value + '%'));
+  press('.bx', (b) => { set(b, !on(b)); b.setAttribute('aria-label', on(b) ? 'Close the gift box' : 'Open the gift box'); $('.bx .hint').textContent = on(b) ? 'Tap to close it' : 'Tap to open it'; });
+
+  const one1 = (q, fn) => { const list = all(q); const pick = (b) => { list.forEach((x) => set(x, x === b)); fn(b); }; press(q, pick); pick(list.find(on)); };
+  one1('.rows button', (b) => $('.card').textContent = b.dataset.t);
+  one1('.chips button', (b) => $('.proof').innerHTML = b.dataset.p);
+  $('.nt').addEventListener('submit', (e) => { e.preventDefault(); location.href = 'mailto:samanthakossouoh@proton.me?subject=' + encodeURIComponent('A note from your book') + '&body=' + encodeURIComponent($('#n1').value); });
 })();
 </script>
 </body>
